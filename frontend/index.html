@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate AI - Personal Learning Dashboard</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="glass-bg-glows">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h2>StudyMate <span>AI</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-target="panel-dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#upload" class="nav-item" data-target="panel-upload">
+                    <i class="fa-solid fa-file-arrow-up"></i>
+                    <span>Upload Notes</span>
+                </a>
+                <a href="#planner" class="nav-item" data-target="panel-planner">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Study Plan</span>
+                </a>
+                <a href="#ask" class="nav-item" data-target="panel-ask">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>Ask AI</span>
+                </a>
+                <a href="#quiz" class="nav-item" data-target="panel-quiz">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span>Quiz Zone</span>
+                </a>
+                <a href="#recommendations" class="nav-item" data-target="panel-recommendations">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>AI Advice</span>
+                </a>
+            </nav>
+            
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="user-info">
+                    <h4>Student User</h4>
+                    <p>Free Tier</p>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Panel Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="page-title">
+                    <h1 id="current-panel-title">Overview</h1>
+                    <p id="current-panel-subtitle">Welcome back! Here is a summary of your study status.</p>
+                </div>
+                
+                <div class="header-widgets">
+                    <div class="widget streak-widget">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Streak: <strong id="streak-counter">0</strong> days</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Panel: Dashboard Overview -->
+            <section id="panel-dashboard" class="content-panel active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-cyan">
+                            <i class="fa-solid fa-percent"></i>
+                        </div>
+                        <div class="stat-data">
+                            <h3 id="stat-completion">0%</h3>
+                            <p>Milestone Completion</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-purple">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="stat-data">
+                            <h3 id="stat-avg-score">0%</h3>
+                            <p>Average Quiz Score</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-orange">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="stat-data">
+                            <h3 id="stat-milestones-count">0/0</h3>
+                            <p>Milestones Covered</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-widgets-grid">
+                    <!-- Progress Card -->
+                    <div class="glass-card widget-progress">
+                        <h3>Your Core Progress</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-label" id="progress-bar-label">No milestones complete yet.</p>
+                        
+                        <div class="recent-milestones-summary">
+                            <h4>Next Up:</h4>
+                            <ul id="summary-next-milestones" class="summary-list">
+                                <li class="empty-state-text">No active study plan. Go to the Study Plan tab to generate one!</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendations Short Card -->
+                    <div class="glass-card widget-recommendations">
+                        <div class="card-header">
+                            <h3>AI Guidance</h3>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div id="summary-recommendations-list" class="rec-summary-list">
+                            <p class="empty-state-text">Loading recommendations...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Panel: Upload PDF Notes -->
+            <section id="panel-upload" class="content-panel">
+                <div class="glass-card container-upload">
+                    <h3>Ingest Reference Materials</h3>
+                    <p class="description">Upload your lecture notes, course books, or cheat sheets. The Knowledge Agent will chunk and index them in ChromaDB for search and Q&A.</p>
+                    
+                    <form id="upload-form" class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <p>Drag and drop your PDF notes here, or <span>browse files</span></p>
+                        <input type="file" id="pdf-file-input" accept=".pdf" style="display: none;">
+                    </form>
+                    
+                    <div id="upload-progress-box" class="progress-box" style="display: none;">
+                        <div class="spinner"></div>
+                        <p id="upload-status-text">Ingesting document... extracting text and generating vectors.</p>
+                    </div>
+                    
+                    <div class="uploaded-list-box">
+                        <h4>Indexed Study Materials</h4>
+                        <ul id="uploaded-documents-list" class="document-list">
+                            <li class="empty-state-text">No documents uploaded yet.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Panel: Study Planner -->
+            <section id="panel-planner" class="content-panel">
+                <div class="planner-split-layout">
+                    <!-- Create plan form -->
+                    <div class="glass-card planner-setup-card">
+                        <h3>Create New Study Plan</h3>
+                        <p class="description">Input your subjects and parameters. The Planner Agent will generate an adaptive daily plan.</p>
+                        
+                        <form id="planner-form" class="standard-form">
+                            <div class="form-group">
+                                <label for="plan-goal">Overall Goal / Exam Name</label>
+                                <input type="text" id="plan-goal" placeholder="e.g., AP Chemistry Final, Coding Interview Prep" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="plan-subjects">Subjects (comma separated)</label>
+                                <input type="text" id="plan-subjects" placeholder="e.g., Organic chemistry, Kinetics, Thermodynamics" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group half-width">
+                                    <label for="plan-date">Target Exam Date</label>
+                                    <input type="date" id="plan-date" required>
+                                </div>
+                                <div class="form-group half-width">
+                                    <label for="plan-hours">Daily Study Hours</label>
+                                    <div class="slider-container">
+                                        <input type="range" id="plan-hours" min="1" max="10" value="2">
+                                        <span id="hours-display">2h</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="primary-btn">
+                                <i class="fa-solid fa-arrows-spin"></i> Generate Study Plan
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Syllabus Display -->
+                    <div class="glass-card planner-syllabus-card">
+                        <h3>Active Study Roadmap</h3>
+                        <div id="syllabus-timeline" class="syllabus-timeline-container">
+                            <p class="empty-state-text">No active study plan. Use the generator on the left to set up your path.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Panel: Ask AI -->
+            <section id="panel-ask" class="content-panel">
+                <div class="glass-card chat-card">
+                    <div class="chat-header">
+                        <div class="header-title">
+                            <i class="fa-solid fa-robot"></i>
+                            <h3>RAG Knowledge Assistant</h3>
+                        </div>
+                        <p class="status-indicator"><span class="dot"></span> Online</p>
+                    </div>
+                    
+                    <div id="chat-messages" class="chat-messages-container">
+                        <div class="message assistant">
+                            <p>Hi! I am your StudyMate RAG Agent. Upload your notes, and I will answer questions citing specific page references from your materials.</p>
+                        </div>
+                    </div>
+                    
+                    <form id="chat-input-form" class="chat-input-container">
+                        <input type="text" id="chat-query-input" placeholder="Ask a question about your uploaded notes..." required>
+                        <button type="submit" class="chat-send-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- Panel: Quiz Zone -->
+            <section id="panel-quiz" class="content-panel">
+                <div class="glass-card quiz-card-container">
+                    <div class="quiz-header">
+                        <h3>Knowledge Checkpoint</h3>
+                        <p class="description">Select a milestone topic from your Study Plan to generate a custom practice quiz. Scoring above 60% completes the milestone.</p>
+                    </div>
+                    
+                    <div class="quiz-controls">
+                        <label for="quiz-milestone-select">Select Milestone Topic:</label>
+                        <select id="quiz-milestone-select">
+                            <option value="">-- Choose Topic --</option>
+                        </select>
+                        <button id="btn-generate-quiz" class="primary-btn">
+                            <i class="fa-solid fa-brain"></i> Start Practice Quiz
+                        </button>
+                    </div>
+                    
+                    <div id="quiz-status-loader" class="progress-box" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Drafting practice questions based on your notes...</p>
+                    </div>
+                    
+                    <div id="quiz-panel-display" class="quiz-content-display" style="display: none;">
+                        <form id="quiz-form-submit">
+                            <div id="quiz-questions-list"></div>
+                            <button type="submit" class="primary-btn">
+                                <i class="fa-solid fa-circle-check"></i> Submit Quiz Answers
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div id="quiz-results-display" class="quiz-results-display-card" style="display: none;">
+                        <div class="result-header">
+                            <div class="score-circle">
+                                <span id="quiz-final-score">0%</span>
+                            </div>
+                            <div class="result-title">
+                                <h4 id="quiz-result-heading">Quiz Graded!</h4>
+                                <p id="quiz-result-sub">Completion status updated.</p>
+                            </div>
+                        </div>
+                        <div id="quiz-feedback-details" class="feedback-details-list"></div>
+                        <button id="btn-close-quiz" class="secondary-btn">Close Quiz</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Panel: AI Recommendations -->
+            <section id="panel-recommendations" class="content-panel">
+                <div class="glass-card recommendations-container">
+                    <div class="rec-header">
+                        <div class="title-with-spark">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <h3>StudyMate Personal Learning Advice</h3>
+                        </div>
+                        <p class="description">Adaptive recommendation analysis comparing current progress, completed milestones, and quiz results to generate custom paths.</p>
+                    </div>
+                    
+                    <div id="recommendations-box-list" class="recommendations-grid">
+                        <div class="rec-loading">
+                            <div class="spinner"></div>
+                            <p>Analyzing progress records...</p>
+                        </div>
+                    </div>
+                    
+                    <button id="btn-refresh-recommendations" class="primary-btn mt-4">
+                        <i class="fa-solid fa-arrows-rotate"></i> Update Recommendations
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Custom Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
